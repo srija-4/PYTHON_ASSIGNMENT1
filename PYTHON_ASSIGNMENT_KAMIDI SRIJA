@@ -1,0 +1,1477 @@
+PYTHON FUNDAMENTALS – MASTER ASSIGNMENT
+
+Questions and Answers
+
+SECTION A – THEORY
+
+Q1. What is the difference between the "is" operator and the "==" operator? Give one example where two variables return True for "==" but False for "is".
+
+Answer:
+
+The "==" operator checks whether two variables have the same value. The "is" operator checks whether two variables refer to the same object in memory.
+
+a = [10, 20, 30]
+b = [10, 20, 30]
+
+print(a == b)
+print(a is b)
+
+Output:
+
+True
+False
+
+Both lists contain the same values, but they are different objects in memory.
+
+Q2. Classify the following as Mutable or Immutable: list, tuple, set, dict, str, int, float, bool, frozenset. Explain why immutability matters in real code.
+
+Answer:
+
+Data type| Classification
+List| Mutable
+Tuple| Immutable
+Set| Mutable
+Dictionary| Mutable
+String| Immutable
+Integer| Immutable
+Float| Immutable
+Boolean| Immutable
+Frozenset| Immutable
+
+Mutable objects can be changed after creation, whereas immutable objects cannot be changed after creation.
+
+Immutability is important because it helps prevent accidental changes to data and makes programs easier to manage and understand.
+
+Q3. Predict the output of "print(0.1 + 0.2 == 0.3)". Explain why this happens.
+
+Answer:
+
+Output:
+
+False
+
+Python stores floating-point numbers using binary representation. Some decimal values cannot be represented exactly in binary. Therefore, "0.1 + 0.2" produces a value very close to "0.3", but not exactly equal to it.
+
+Q4. Give three situations where you would choose a tuple over a list.
+
+Answer:
+
+1. Coordinates: A tuple can store fixed coordinates such as "(10, 20)" because the values should not change.
+2. Student details: A tuple can store fixed information such as "(101, "Ravi", 85)" when the data should remain unchanged.
+3. Returning multiple values: A function can return multiple related values together using a tuple.
+
+Tuples are useful when data should remain fixed and should not be modified accidentally.
+
+Q5. Why is dictionary lookup O(1) on average while searching for a value in a list using "in" is O(n)? Explain with and without the word hash.
+
+Answer:
+
+Without using the word hash:
+
+A dictionary directly identifies the location where a key is stored, so it usually takes constant time to find an item. A list checks its elements one by one until it finds the required value. Therefore, searching a list may take more time as the number of elements increases.
+
+Using the word hash:
+
+A dictionary uses a hash function to convert a key into a location. This allows it to access the required value directly in average O(1) time. A list performs a linear search, which takes O(n) time in the worst case.
+
+Q6. What is the difference between "range()" and "numpy.arange()"? Mention at least three differences.
+
+Answer:
+
+"range()"| "numpy.arange()"
+It is a built-in Python function.| It is a NumPy function.
+It returns a range object.| It returns a NumPy array.
+It is mainly used for integer sequences.| It supports integer and floating-point sequences.
+It is commonly used in loops.| It is commonly used for numerical calculations.
+
+Example:
+
+import numpy as np
+
+print(list(range(1, 6)))
+print(np.arange(1, 6))
+print(np.arange(0, 1, 0.2))
+
+Output:
+
+[1, 2, 3, 4, 5]
+[1 2 3 4 5]
+[0.  0.2 0.4 0.6 0.8]
+
+Q7. What is the difference between "list.append(x)", "list.extend(x)", and "list.insert(i, x)"?
+
+Answer:
+
+These three methods are used to add elements to a list, but they work differently.
+
+1. append(): Adds the complete object as a single element at the end.
+
+a = [1, 2, 3]
+a.append([4, 5])
+print(a)
+
+Output:
+
+[1, 2, 3, [4, 5]]
+
+2. extend(): Adds each element of the given iterable separately.
+
+a = [1, 2, 3]
+a.extend([4, 5])
+print(a)
+
+Output:
+
+[1, 2, 3, 4, 5]
+
+3. insert(): Adds an element at a specified position.
+
+a = [1, 2, 3]
+a.insert(1, [4, 5])
+print(a)
+
+Output:
+
+[1, [4, 5], 2, 3]
+
+Q9. Explain the difference between "/", "//", "%", and "**" operators in Python. Give the output for (-7, 2).
+
+Answer:
+
+Operator| Meaning| Example| Output
+"/"| Division| "-7 / 2"| "-3.5"
+"//"| Floor division| "-7 // 2"| "-4"
+"%"| Modulus (remainder)| "-7 % 2"| "1"
+"**"| Exponentiation| "-7 ** 2"| "-49"
+
+For a negative number raised to the power of 2, use parentheses to make the intended calculation clear:
+
+print((-7) ** 2)
+
+Output:
+
+49
+
+Q10. Why is NumPy significantly faster than Python lists for numerical operations? Give three reasons.
+
+Answer:
+
+1. Memory layout: NumPy stores elements in a continuous block of memory, which makes accessing data faster.
+2. Vectorization: NumPy performs operations on entire arrays without requiring Python loops.
+3. Optimized operations: NumPy uses highly optimized numerical routines written in lower-level languages.
+
+Therefore, NumPy is generally faster and more memory-efficient for large numerical calculations.
+
+SECTION B – OUTPUT PREDICTION
+
+Q11. Predict the output. Why does the second line behave differently from the first?
+
+Answer:
+
+matrix1 = [[0] * 3 for _ in range(3)]
+matrix2 = [[0] * 3] * 3
+
+matrix1[0][0] = 99
+matrix2[0][0] = 99
+
+print(matrix1)
+print(matrix2)
+
+Output:
+
+[[99, 0, 0], [0, 0, 0], [0, 0, 0]]
+[[99, 0, 0], [99, 0, 0], [99, 0, 0]]
+
+Explanation:
+
+In "matrix1", each row is a separate list. Therefore, changing one row does not affect the others.
+
+In "matrix2", all three rows refer to the same list. Therefore, changing one row affects every row.
+
+Q12. Predict the output and explain why "x = x + [4]" and "a += [4]" behave differently.
+
+Answer:
+
+x = [1, 2, 3]
+y = x
+x = x + [4]
+
+print("x =", x)
+print("y =", y)
+
+a = [1, 2, 3]
+b = a
+a += [4]
+
+print("a =", a)
+print("b =", b)
+
+Output:
+
+x = [1, 2, 3, 4]
+y = [1, 2, 3]
+a = [1, 2, 3, 4]
+b = [1, 2, 3, 4]
+
+Explanation:
+
+"x = x + [4]" creates a new list and assigns it to "x". Therefore, "y" still refers to the original list.
+
+"a += [4]" modifies the existing list. Since "b" refers to the same list, the change is visible through both variables.
+
+Q13. Predict the output. What is the value of "i" after the loop ends, and why?
+
+Answer:
+
+for i in range(5):
+    pass
+
+print(i)
+
+Output:
+
+4
+
+Explanation:
+
+"range(5)" produces values from 0 to 4. After the loop finishes, "i" contains the last value, which is 4.
+
+Second program:
+
+for j in range(0):
+    pass
+
+print(j)
+
+Output:
+
+NameError: name 'j' is not defined
+
+Explanation:
+
+"range(0)" produces no values, so the loop never executes. Therefore, the variable "j" is never created.
+
+Q14. Predict the output of each print statement. State which lines raise an error.
+
+Answer:
+
+print("10" + "20")
+print(10 + 20)
+print("10" * 3)
+print(10 * "3")
+
+print("10" + 20)
+print(int("10") + 20)
+
+Output:
+
+1020
+30
+101010
+333
+TypeError
+
+The fifth statement raises a "TypeError" because Python cannot directly add a string and an integer.
+
+The sixth statement would produce:
+
+30
+
+It works because "int("10")" converts the string into an integer.
+
+Q15. Predict the output and explain Python's short-circuit evaluation.
+
+Answer:
+
+print(0 or 5)
+print(5 or 0)
+print(None or "hello")
+print(0 and 5)
+print(5 and 10)
+print([] or "default")
+print([0] or "default")
+
+Output:
+
+5
+5
+hello
+0
+10
+default
+[0]
+
+Explanation:
+
+Python's "or" operator returns the first truthy value, while "and" returns the first falsy value or the last value if all operands are truthy.
+
+An empty list is falsy, but a non-empty list such as "[0]" is truthy.
+
+SECTION C – CODING PRACTICE
+
+C1 – WARM-UP
+
+Q16. Swap two numbers without using a third variable. Implement three different methods.
+
+Answer:
+
+Method 1: Using arithmetic operators
+
+a = 10
+b = 20
+
+a = a + b
+b = a - b
+a = a - b
+
+print("After swapping:")
+print("a =", a)
+print("b =", b)
+
+Output:
+
+After swapping:
+a = 20
+b = 10
+
+Method 2: Using XOR
+
+a = 10
+b = 20
+
+a = a ^ b
+b = a ^ b
+a = a ^ b
+
+print("After swapping:")
+print("a =", a)
+print("b =", b)
+
+Output:
+
+After swapping:
+a = 20
+b = 10
+
+Method 3: Using tuple unpacking
+
+a = 10
+b = 20
+
+a, b = b, a
+
+print("After swapping:")
+print("a =", a)
+print("b =", b)
+
+Output:
+
+After swapping:
+a = 20
+b = 10
+
+Conclusion: Tuple unpacking is the most Pythonic method because it is simple, readable and requires fewer lines of code.
+
+Q17. Swiggy Order Calculator.
+
+Answer:
+
+price = float(input("Enter item price: "))
+quantity = int(input("Enter quantity: "))
+
+subtotal = price * quantity
+gst = subtotal * 0.18
+
+if subtotal < 500:
+    delivery = 40
+else:
+    delivery = 0
+
+total = subtotal + gst + delivery
+
+print("Subtotal:     ₹{:.2f}".format(subtotal))
+print("GST (18%):    ₹{:.2f}".format(gst))
+print("Delivery:     ₹{:.2f}".format(delivery))
+print("------------------------")
+print("Total:        ₹{:.2f}".format(total))
+
+Sample Input:
+
+Enter item price: 150
+Enter quantity: 3
+
+Output:
+
+Subtotal:     ₹450.00
+GST (18%):    ₹81.00
+Delivery:     ₹40.00
+------------------------
+Total:        ₹571.00
+
+Q18. Temperature Converter.
+
+Answer:
+
+temperature = float(input("Enter temperature: "))
+unit = input("Enter unit (C or F): ").upper()
+
+if unit == "C":
+    result = (temperature * 9 / 5) + 32
+    print("Temperature in Fahrenheit:", round(result, 2))
+
+elif unit == "F":
+    result = (temperature - 32) * 5 / 9
+    print("Temperature in Celsius:", round(result, 2))
+
+else:
+    print("Invalid unit. Please enter C or F.")
+
+Sample Input:
+
+Enter temperature: 37
+Enter unit (C or F): C
+
+Output:
+
+Temperature in Fahrenheit: 98.6
+
+Q19. Take a 4-digit number as input and print the sum of its digits without converting it into a string.
+
+Answer:
+
+number = int(input("Enter a 4-digit number: "))
+
+digit1 = number // 1000
+digit2 = (number // 100) % 10
+digit3 = (number // 10) % 10
+digit4 = number % 10
+
+total = digit1 + digit2 + digit3 + digit4
+
+print("Sum of digits:", total)
+
+Sample Input:
+
+Enter a 4-digit number: 1234
+
+Output:
+
+Sum of digits: 10
+
+Q20. Smart Input Parser.
+
+Answer:
+
+value = input("Enter a value: ")
+
+try:
+    result = int(value)
+    print("Value:", result)
+    print("Type: int")
+
+except ValueError:
+    try:
+        result = float(value)
+        print("Value:", result)
+        print("Type: float")
+
+    except ValueError:
+        print("Value:", value)
+        print("Type: str")
+
+Sample Input 1:
+
+42
+
+Output:
+
+Value: 42
+Type: int
+
+Sample Input 2:
+
+3.14
+
+Output:
+
+Value: 3.14
+Type: float
+
+Sample Input 3:
+
+hello
+
+Output:
+
+Value: hello
+Type: str
+
+C2 – CONDITIONALS AND LOGIC
+
+Q21. Indian Income Tax Calculator (New Regime, FY 2024–25).
+
+Answer:
+
+income = float(input("Enter annual income: "))
+tax = 0
+
+if income > 1500000:
+    tax += (income - 1500000) * 0.30
+    income = 1500000
+
+if income > 1200000:
+    tax += (income - 1200000) * 0.20
+    income = 1200000
+
+if income > 1000000:
+    tax += (income - 1000000) * 0.15
+    income = 1000000
+
+if income > 700000:
+    tax += (income - 700000) * 0.10
+    income = 700000
+
+if income > 300000:
+    tax += (income - 300000) * 0.05
+
+print("Income tax payable: ₹", round(tax, 2))
+
+Sample Input:
+
+Enter annual income: 800000
+
+Output:
+
+Income tax payable: ₹ 30000.0
+
+Q22. Validate Indian PAN Card Format Without Using Regex.
+
+Answer:
+
+pan = input("Enter PAN number: ")
+
+if len(pan) != 10:
+    print("Invalid PAN — Length must be 10 characters")
+
+elif not pan[:5].isalpha() or not pan[:5].isupper():
+    print("Invalid PAN — First 5 characters must be uppercase letters")
+
+elif not pan[5:9].isdigit():
+    print("Invalid PAN — Characters 6 to 9 must be digits")
+
+elif not pan[9].isalpha() or not pan[9].isupper():
+    print("Invalid PAN — Last character must be an uppercase letter")
+
+else:
+    print("Valid PAN")
+
+Sample Input:
+
+ABCDE1234F
+
+Output:
+
+Valid PAN
+
+Q23. Bengaluru BESCOM Electricity Bill.
+
+Answer:
+
+units = float(input("Enter electricity units consumed: "))
+
+if units <= 50:
+    rate = 4.10
+elif units <= 100:
+    rate = 5.55
+elif units <= 200:
+    rate = 7.10
+else:
+    rate = 8.15
+
+energy_charge = units * rate
+fixed_charge = 110
+tax = (energy_charge + fixed_charge) * 0.06
+total_bill = energy_charge + fixed_charge + tax
+
+print("Electricity Units:", units)
+print("Energy Charges: ₹", round(energy_charge, 2))
+print("Fixed Charges: ₹", fixed_charge)
+print("Government Tax: ₹", round(tax, 2))
+print("-------------------------")
+print("Total Bill: ₹", round(total_bill, 2))
+
+Sample Input:
+
+Enter electricity units consumed: 40
+
+Output:
+
+Electricity Units: 40.0
+Energy Charges: ₹ 164.0
+Fixed Charges: ₹ 110
+Government Tax: ₹ 16.44
+-------------------------
+Total Bill: ₹ 290.44
+
+Q24. Cricket Strike Rate Classifier.
+
+Answer:
+
+runs = int(input("Enter runs scored: "))
+balls = int(input("Enter balls faced: "))
+
+if balls == 0:
+    print("Strike rate cannot be calculated because balls faced is zero.")
+
+else:
+    strike_rate = (runs / balls) * 100
+
+    print("Strike Rate:", round(strike_rate, 2))
+
+    if strike_rate > 150:
+        print("Explosive (T20 finisher)")
+
+    elif strike_rate > 100:
+        print("Aggressive (Top order T20)")
+
+    elif strike_rate >= 75:
+        print("Steady (ODI anchor)")
+
+    else:
+        print("Defensive (Test match)")
+
+Sample Input:
+
+Enter runs scored: 75
+Enter balls faced: 50
+
+Output:
+
+Strike Rate: 150.0
+Aggressive (Top order T20)
+
+Q25. BMI Calculator (Indian Standards).
+
+Answer:
+
+weight = float(input("Enter weight in kg: "))
+height = float(input("Enter height in cm: "))
+
+height_m = height / 100
+bmi = weight / (height_m ** 2)
+
+print("BMI:", round(bmi, 2))
+
+if bmi < 18.5:
+    print("Underweight")
+
+elif bmi <= 22.9:
+    print("Normal")
+
+elif bmi <= 24.9:
+    print("Overweight")
+
+elif bmi <= 29.9:
+    print("Obese Class I")
+
+else:
+    print("Obese Class II")
+
+Sample Input:
+
+Enter weight in kg: 60
+Enter height in cm: 165
+
+Output:
+
+BMI: 22.04
+Normal
+
+C4 – LOOP LOGIC
+
+Q31. Find all Armstrong numbers between 1 and 9999.
+
+Answer:
+
+armstrong_numbers = []
+
+for number in range(1, 10000):
+    temp = number
+    digits = 0
+    total = 0
+
+    while temp > 0:
+        digits += 1
+        temp //= 10
+
+    temp = number
+
+    while temp > 0:
+        digit = temp % 10
+        total += digit ** digits
+        temp //= 10
+
+    if total == number:
+        armstrong_numbers.append(number)
+
+print("Armstrong Numbers:")
+print(*armstrong_numbers, sep=", ")
+print("Total Count:", len(armstrong_numbers))
+
+Output:
+
+Armstrong Numbers:
+1, 2, 3, 4, 5, 6, 7, 8, 9, 153, 370, 371, 407, 1634, 8208, 9474
+Total Count: 16
+
+Q32. Print the first N terms of the Fibonacci series and calculate their sum.
+
+Answer:
+
+n = int(input("Enter number of terms: "))
+
+a = 0
+b = 1
+total = 0
+
+print("Fibonacci Series:")
+
+for i in range(n):
+    print(a, end=" ")
+    total += a
+
+    a, b = b, a + b
+
+print()
+print("Sum:", total)
+
+Sample Input:
+
+Enter number of terms: 7
+
+Output:
+
+Fibonacci Series:
+0 1 1 2 3 5 8
+Sum: 20
+
+Q33. Check whether a number is prime by iterating up to its square root. Print the sum of all primes between 2 and N.
+
+Answer:
+
+n = int(input("Enter a number: "))
+
+is_prime = True
+
+if n < 2:
+    is_prime = False
+
+else:
+    i = 2
+
+    while i * i <= n:
+        if n % i == 0:
+            is_prime = False
+            break
+        i += 1
+
+if is_prime:
+    print(n, "is a prime number")
+else:
+    print(n, "is not a prime number")
+
+prime_sum = 0
+
+for number in range(2, n + 1):
+    prime = True
+
+    for i in range(2, int(number ** 0.5) + 1):
+        if number % i == 0:
+            prime = False
+            break
+
+    if prime:
+        prime_sum += number
+
+print("Sum of primes:", prime_sum)
+
+Sample Input:
+
+Enter a number: 10
+
+Output:
+
+10 is not a prime number
+Sum of primes: 17
+
+Q34. Reverse a number without converting it to a string and check whether it is a palindrome.
+
+Answer:
+
+number = int(input("Enter a number: "))
+
+original = number
+reverse = 0
+
+if number < 0:
+    print("Negative numbers are not palindrome")
+
+else:
+    while number > 0:
+        digit = number % 10
+        reverse = reverse * 10 + digit
+        number //= 10
+
+    print("Reversed Number:", reverse)
+
+    if original == reverse:
+        print("Palindrome")
+    else:
+        print("Not Palindrome")
+
+Sample Input:
+
+Enter a number: 121
+
+Output:
+
+Reversed Number: 121
+Palindrome
+
+Q35. Compute HCF using the Euclidean algorithm and calculate LCM.
+
+Answer:
+
+a = int(input("Enter first positive integer: "))
+b = int(input("Enter second positive integer: "))
+
+x = a
+y = b
+
+while y != 0:
+    remainder = x % y
+    x = y
+    y = remainder
+
+hcf = x
+lcm = (a * b) // hcf
+
+print("HCF:", hcf)
+print("LCM:", lcm)
+
+Sample Input:
+
+Enter first positive integer: 12
+Enter second positive integer: 18
+
+Output:
+
+HCF: 6
+LCM: 36
+
+Q36. String Scanner – Count characters, words, vowels, consonants, digits, spaces and special characters in one pass.
+
+Answer:
+
+sentence = input("Enter a sentence: ")
+
+characters = len(sentence)
+words = len(sentence.split())
+
+vowels = 0
+consonants = 0
+digits = 0
+spaces = 0
+special = 0
+
+for ch in sentence:
+    if ch.lower() in "aeiou":
+        vowels += 1
+
+    elif ch.isalpha():
+        consonants += 1
+
+    elif ch.isdigit():
+        digits += 1
+
+    elif ch == " ":
+        spaces += 1
+
+    else:
+        special += 1
+
+print("Total Characters:", characters)
+print("Total Words:", words)
+print("Vowels:", vowels)
+print("Consonants:", consonants)
+print("Digits:", digits)
+print("Spaces:", spaces)
+print("Special Characters:", special)
+
+Sample Input:
+
+Order came on time, food was hot, packaging 10/10!
+
+Output:
+
+The program displays the total characters, words, vowels, consonants, digits, spaces and special characters present in the entered sentence.
+
+C5 – LISTS, TUPLES, SETS AND DICTIONARIES
+
+Q37. Take 10 student marks and find maximum, minimum, average, count above average and second-highest mark without using sort() or sorted().
+
+Answer:
+
+marks = list(map(int, input("Enter 10 marks separated by spaces: ").split()))
+
+maximum = marks[0]
+minimum = marks[0]
+total = 0
+
+for mark in marks:
+    if mark > maximum:
+        maximum = mark
+
+    if mark < minimum:
+        minimum = mark
+
+    total += mark
+
+average = total / len(marks)
+
+above_average = 0
+
+for mark in marks:
+    if mark > average:
+        above_average += 1
+
+first = None
+second = None
+
+for mark in marks:
+    if first is None or mark > first:
+        if mark != first:
+            second = first
+        first = mark
+
+    elif mark != first and (second is None or mark > second):
+        second = mark
+
+print("Maximum:", maximum)
+print("Minimum:", minimum)
+print("Average:", round(average, 2))
+print("Students above average:", above_average)
+print("Second highest:", second)
+
+Sample Input:
+
+Enter 10 marks separated by spaces: 80 75 90 65 88 92 70 85 95 60
+
+Output:
+
+Maximum: 95
+Minimum: 60
+Average: 80.0
+Students above average: 5
+Second highest: 92
+
+Q38. Word Frequency Analyzer for Swiggy Reviews.
+
+Answer:
+
+review = input("Enter a review: ").lower()
+
+words = review.split()
+frequency = {}
+
+for word in words:
+    word = word.strip(".,!?;:\"'()")
+
+    if word != "":
+        if word in frequency:
+            frequency[word] += 1
+        else:
+            frequency[word] = 1
+
+sorted_words = sorted(frequency.items(), key=lambda item: item[1], reverse=True)
+
+print("Word Frequencies:")
+
+for word, count in sorted_words:
+    print(word, ":", count)
+
+if sorted_words:
+    print("Most Frequent Word:", sorted_words[0][0])
+    print("Count:", sorted_words[0][1])
+
+Sample Input:
+
+Food is good and food is tasty
+
+Output:
+
+Word Frequencies:
+food : 2
+is : 2
+good : 1
+and : 1
+tasty : 1
+Most Frequent Word: food
+Count: 2
+
+Q39. Indian States CRUD using a dictionary and a menu-driven program.
+
+Answer:
+
+states = {
+    "Karnataka": "Bengaluru",
+    "Maharashtra": "Mumbai",
+    "Telangana": "Hyderabad",
+    "Tamil Nadu": "Chennai",
+    "Kerala": "Thiruvananthapuram"
+}
+
+while True:
+    print("\n1. Add State")
+    print("2. Update Capital")
+    print("3. Delete State")
+    print("4. Search State")
+    print("5. Display All States")
+    print("6. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        state = input("Enter state name: ")
+        capital = input("Enter capital: ")
+
+        states[state] = capital
+        print("State added successfully")
+
+    elif choice == 2:
+        state = input("Enter state name: ")
+
+        if state in states:
+            capital = input("Enter new capital: ")
+            states[state] = capital
+            print("Capital updated successfully")
+        else:
+            print("State not found")
+
+    elif choice == 3:
+        state = input("Enter state name: ")
+
+        if state in states:
+            del states[state]
+            print("State deleted successfully")
+        else:
+            print("State not found")
+
+    elif choice == 4:
+        state = input("Enter state name: ")
+
+        if state in states:
+            print("Capital:", states[state])
+        else:
+            print("Not found")
+
+    elif choice == 5:
+        for state in sorted(states):
+            print(state, ":", states[state])
+
+    elif choice == 6:
+        print("Exiting program")
+        break
+
+    else:
+        print("Invalid choice")
+
+Q40. Set Operations.
+
+Answer:
+
+section_a = {"Python", "Java", "C++", "SQL"}
+section_b = {"Java", "JavaScript", "Python", "Go", "SQL"}
+
+# Languages known by both sections
+both = section_a & section_b
+
+# Languages known only by Section A
+only_a = section_a - section_b
+
+# Languages known only by Section B
+only_b = section_b - section_a
+
+# Total unique languages
+unique = section_a | section_b
+
+# Languages exclusive to one section
+exclusive = section_a ^ section_b
+
+print("Languages known by both:", both)
+print("Only Section A:", only_a)
+print("Only Section B:", only_b)
+print("Total unique languages:", unique)
+print("Exclusive languages:", exclusive)
+
+Output:
+
+Languages known by both: {'Python', 'Java', 'SQL'}
+Only Section A: {'C++'}
+Only Section B: {'JavaScript', 'Go'}
+Total unique languages: {'Python', 'Java', 'C++', 'SQL', 'JavaScript', 'Go'}
+Exclusive languages: {'C++', 'JavaScript', 'Go'}
+
+The order of elements in a set may vary because sets are unordered.
+
+Q41. TCS Stock Prices for a Week.
+
+Answer:
+
+prices = (3845, 3902, 3878, 3955, 4012, 3998, 4055)
+
+days = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+maximum = max(prices)
+minimum = min(prices)
+average = sum(prices) / len(prices)
+
+max_day = days[prices.index(maximum)]
+min_day = days[prices.index(minimum)]
+
+biggest_gain = 0
+gain_days = ""
+
+volatility = 0
+
+for i in range(1, len(prices)):
+    change = prices[i] - prices[i - 1]
+
+    if change > biggest_gain:
+        biggest_gain = change
+        gain_days = days[i - 1] + " to " + days[i]
+
+    volatility += abs(change)
+
+print("Maximum Price:", maximum, "on", max_day)
+print("Minimum Price:", minimum, "on", min_day)
+print("Average Price:", round(average, 2))
+print("Biggest Gain:", biggest_gain)
+print("Gain Between:", gain_days)
+print("Total Volatility:", volatility)
+
+Output:
+
+Maximum Price: 4055 on Sun
+Minimum Price: 3845 on Mon
+Average Price: 3949.29
+Biggest Gain: 77
+Gain Between: Wed to Thu
+Total Volatility: 286
+
+Q42. Find unique numbers, duplicate numbers and numbers appearing exactly once without using Counter.
+
+Answer:
+
+numbers = [1, 2, 3, 4, 2, 5, 6, 3, 7, 8,
+           1, 9, 10, 5, 11, 12, 8, 13, 14, 15]
+
+unique_numbers = set(numbers)
+
+duplicates = []
+exactly_once = []
+
+for number in unique_numbers:
+    count = numbers.count(number)
+
+    if count > 1:
+        duplicates.append(number)
+
+    elif count == 1:
+        exactly_once.append(number)
+
+print("Unique Numbers:", unique_numbers)
+print("Duplicate Numbers:", sorted(duplicates))
+print("Numbers Appearing Exactly Once:", sorted(exactly_once))
+
+Output:
+
+Unique Numbers: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
+Duplicate Numbers: [1, 2, 3, 5, 8]
+Numbers Appearing Exactly Once: [4, 6, 7, 9, 10, 11, 12, 13, 14, 15]
+
+C6 – STRINGS
+
+Q43. Smart Palindrome Checker. Ignore case, spaces and special characters.
+
+Answer:
+
+sentence = input("Enter a sentence: ")
+
+cleaned = ""
+
+for ch in sentence:
+    if ch.isalnum():
+        cleaned += ch.lower()
+
+if cleaned == cleaned[::-1]:
+    print("True - Palindrome")
+else:
+    print("False - Not Palindrome")
+
+Sample Input:
+
+A man, a plan, a canal: Panama
+
+Output:
+
+True - Palindrome
+
+Q44. Manual Title Case without using ".title()" or ".capitalize()".
+
+Answer:
+
+sentence = input("Enter a sentence: ")
+
+words = sentence.split()
+result = ""
+
+for word in words:
+    new_word = word[0].upper() + word[1:].lower()
+    result += new_word + " "
+
+print(result.strip())
+
+Sample Input:
+
+hello world from bengaluru
+
+Output:
+
+Hello World From Bengaluru
+
+Q45. Caesar Cipher Encryptor.
+
+Answer:
+
+message = input("Enter a message: ")
+shift = int(input("Enter shift value: "))
+
+shift = shift % 26
+encrypted = ""
+
+for ch in message:
+    if 'A' <= ch <= 'Z':
+        new_char = chr((ord(ch) - ord('A') + shift) % 26 + ord('A'))
+        encrypted += new_char
+
+    elif 'a' <= ch <= 'z':
+        new_char = chr((ord(ch) - ord('a') + shift) % 26 + ord('a'))
+        encrypted += new_char
+
+    else:
+        encrypted += ch
+
+print("Encrypted Message:", encrypted)
+
+Sample Input:
+
+Enter a message: Hello, India!
+Enter shift value: 3
+
+Output:
+
+Encrypted Message: Khoor, Lqgld!
+
+C7 – FUNCTIONS
+
+Q46. Write a function "calculate_gst(amount, gst_rate=18, gst_inclusive=False)".
+
+Answer:
+
+def calculate_gst(amount, gst_rate=18, gst_inclusive=False):
+
+    if gst_inclusive == False:
+        base_amount = amount
+        gst_amount = base_amount * gst_rate / 100
+        total_amount = base_amount + gst_amount
+
+    else:
+        total_amount = amount
+        base_amount = total_amount / (1 + gst_rate / 100)
+        gst_amount = total_amount - base_amount
+
+    return (
+        round(base_amount, 2),
+        round(gst_amount, 2),
+        round(total_amount, 2)
+    )
+
+
+print(calculate_gst(1000))
+print(calculate_gst(1180, gst_inclusive=True))
+print(calculate_gst(500, gst_rate=5))
+
+Output:
+
+(1000, 180.0, 1180.0)
+(1000.0, 180.0, 1180)
+(500, 25.0, 525.0)
+
+Q47. Write a recursive function "power(base, exp)" without using "**" or "pow()".
+
+Answer:
+
+def power(base, exp):
+
+    if exp == 0:
+        return 1
+
+    elif exp < 0:
+        return 1 / power(base, -exp)
+
+    else:
+        return base * power(base, exp - 1)
+
+
+print(power(2, 10))
+print(power(5, 0))
+print(power(3, -2))
+
+Output:
+
+1024
+1
+0.1111111111111111
+
+C8 – NUMPY FOUNDATIONS
+
+Q48. Identity Matrix Manipulations using NumPy.
+
+Answer:
+
+import numpy as np
+
+ Create a 5x5 identity matrix
+matrix = np.eye(5)
+
+print("Identity Matrix:")
+print(matrix)
+
+Multiply every element by 10
+matrix = matrix * 10
+
+print("Matrix after multiplying by 10:")
+print(matrix)
+
+Transpose the matrix
+transpose = matrix.T
+
+The transpose of an identity matrix is itself
+print("Transpose:")
+print(transpose)
+
+Sum of diagonal elements
+diagonal_sum = np.trace(matrix)
+
+print("Sum of diagonal elements:", diagonal_sum)
+
+Sum of all elements
+total_sum = np.sum(matrix)
+
+print("Sum of all elements:", total_sum)
+
+Output:
+
+Identity Matrix:
+[[1. 0. 0. 0. 0.]
+ [0. 1. 0. 0. 0.]
+ [0. 0. 1. 0. 0.]
+ [0. 0. 0. 1. 0.]
+ [0. 0. 0. 0. 1.]]
+
+Matrix after multiplying by 10:
+[[10.  0.  0.  0.  0.]
+ [ 0. 10.  0.  0.  0.]
+ [ 0.  0. 10.  0.  0.]
+ [ 0.  0.  0. 10.  0.]
+ [ 0.  0.  0.  0. 10.]]
+
+Transpose:
+[[10.  0.  0.  0.  0.]
+ [ 0. 10.  0.  0.  0.]
+ [ 0.  0. 10.  0.  0.]
+ [ 0.  0.  0. 10.  0.]
+ [ 0.  0.  0.  0. 10.]]
+
+Sum of diagonal elements: 50.0
+Sum of all elements: 50.0
+
+Q49. Zomato Weekly Sales Analytics using NumPy.
+
+Answer:
+
+import numpy as np
+
+sales = np.array([12000, 18500, 14200, 22100, 19800, 35200, 28400])
+
+days = np.array(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+
+Total weekly sales
+total = np.sum(sales)
+
+Daily average
+average = np.mean(sales)
+
+Day with maximum sales
+max_index = np.argmax(sales)
+max_day = days[max_index]
+
+Number of days above average
+above_average = np.sum(sales > average)
+
+Percentage growth from Monday to Sunday
+growth = ((sales[6] - sales[0]) / sales[0]) * 100
+
+Day-on-day percentage changes
+daily_changes = (np.diff(sales) / sales[:-1]) * 100
+
+print("Total Weekly Sales:", total)
+print("Daily Average:", round(average, 2))
+print("Maximum Sales Day:", max_day)
+print("Days Above Average:", above_average)
+print("Growth from Monday to Sunday:", round(growth, 2), "%")
+print("Day-on-Day Percentage Changes:")
+print(np.round(daily_changes, 2))
+
+Output:
+
+Total Weekly Sales: 140200
+Daily Average: 20028.57
+Maximum Sales Day: Sat
+Days Above Average: 3
+Growth from Monday to Sunday: 136.67 %
+Day-on-Day Percentage Changes:
+[ 54.17 -23.24  55.63 -10.41  77.78 -19.32]
+
+Q50. The Border Pattern Challenge – Create a 5×5 NumPy array where the border is 1 and the interior is 0. Do not use loops.
+
+Answer:
+
+import numpy as np
+
+Create a 5x5 array filled with ones
+matrix = np.ones((5, 5), dtype=int)
+
+Change the interior elements to zero
+matrix[1:4, 1:4] = 0
+
+print(matrix)
+
+Output:
+
+[[1 1 1 1 1]
+ [1 0 0 0 1]
+ [1 0 0 0 1]
+ [1 0 0 0 1]
+ [1 1 1 1 1]]
